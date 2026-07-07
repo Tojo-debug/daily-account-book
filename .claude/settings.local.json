@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell(npm config set registry https://registry.npmmirror.com; npm config set ELECTRON_MIRROR \"https://npmmirror.com/mirrors/electron/\"; npm config set electron_builder_binaries_mirror \"https://npmmirror.com/mirrors/electron-builder-binaries/\"; Write-Output \"镜像源配置完成：$\\(npm config get registry\\)\")",
+      "PowerShell($env:ELECTRON_MIRROR = \"https://npmmirror.com/mirrors/electron/\"; $env:electron_builder_binaries_mirror = \"https://npmmirror.com/mirrors/electron-builder-binaries/\"; npm install 2>&1)",
+      "PowerShell($env:ELECTRON_MIRROR = \"https://npmmirror.com/mirrors/electron/\"; npm run dev 2>&1)",
+      "PowerShell(npx electron --version 2>&1)",
+      "PowerShell(node -e \"console.log\\(require\\('electron/package.json'\\).version\\)\")",
+      "PowerShell(node -e \"const e = require\\('electron'\\); console.log\\('app:', typeof e.app\\); console.log\\('ipcMain:', typeof e.ipcMain\\); console.log\\('BrowserWindow:', typeof e.BrowserWindow\\)\")",
+      "PowerShell(npx electron test-electron.js 2>&1)",
+      "PowerShell($electronPath = node -e \"console.log\\(require\\('electron'\\)\\)\"; Write-Output \"Electron path: $electronPath\"; if \\(Test-Path $electronPath\\) { Write-Output \"Electron exists\" } else { Write-Output \"Electron NOT found at path\" })",
+      "PowerShell(& \"C:\\\\Users\\\\tojo\\\\Desktop\\\\����app\\\\node_modules\\\\electron\\\\dist\\\\electron.exe\" \"C:\\\\Users\\\\tojo\\\\Desktop\\\\����app\\\\test-electron.js\" 2>&1)",
+      "WebSearch",
+      "PowerShell(Move-Item \"node_modules\\\\electron\\\\index.js\" \"node_modules\\\\electron\\\\index.js.bak\" -Force)",
+      "PowerShell(Move-Item \"node_modules\\\\electron\\\\package.json\" \"node_modules\\\\electron\\\\package.json.bak\" -Force)",
+      "PowerShell(Get-Process electron -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Move-Item \"node_modules\\\\electron\\\\index.js.bak\" \"node_modules\\\\electron\\\\index.js\" -Force)",
+      "PowerShell(Move-Item \"node_modules\\\\electron\\\\package.json.bak\" \"node_modules\\\\electron\\\\package.json\" -Force)",
+      "PowerShell(npm install electron@31.7.7 --save-dev 2>&1)",
+      "PowerShell($env:ELECTRON_MIRROR = \"https://npmmirror.com/mirrors/electron/\"; npm install electron@33.4.11 --save-dev 2>&1)",
+      "PowerShell(Get-Process electron -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; $electronPath = \"C:\\\\Users\\\\tojo\\\\Desktop\\\\记账app\\\\node_modules\\\\electron\\\\dist\\\\electron.exe\"; if \\(Test-Path $electronPath\\) { & $electronPath \"C:\\\\Users\\\\tojo\\\\Desktop\\\\记账app\\\\test-electron.js\" 2>&1; Start-Sleep -Seconds 5; if \\(Test-Path \"C:\\\\Users\\\\tojo\\\\Desktop\\\\记账app\\\\test-output.txt\"\\) { Get-Content \"C:\\\\Users\\\\tojo\\\\Desktop\\\\记账app\\\\test-output.txt\" } } else { Write-Output \"electron.exe not found\" })",
+      "PowerShell(rustc --version)",
+      "PowerShell(cargo --version)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://win.rustup.rs/x86_64\" -OutFile \"$env:TEMP\\\\rustup-init.exe\"; & \"$env:TEMP\\\\rustup-init.exe\" -y --default-toolchain stable 2>&1)",
+      "PowerShell(npm install 2>&1)",
+      "PowerShell($env:PATH = \"$env:USERPROFILE\\\\.cargo\\\\bin;$env:PATH\"; rustc --version 2>&1; cargo --version 2>&1)",
+      "PowerShell($env:PATH = \"$env:USERPROFILE\\\\.cargo\\\\bin;$env:PATH\"; rustup default stable 2>&1)",
+      "PowerShell($env:PATH = \"$env:USERPROFILE\\\\.cargo\\\\bin;$env:PATH\"; rustup default stable-x86_64-pc-windows-gnu 2>&1)",
+      "PowerShell($env:RUSTUP_DIST_SERVER = \"https://mirrors.tuna.tsinghua.edu.cn/rustup\"; $env:RUSTUP_UPDATE_ROOT = \"https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup\"; Write-Output \"RUSTUP_DIST_SERVER=$env:RUSTUP_DIST_SERVER\")",
+      "PowerShell($env:RUSTUP_DIST_SERVER = \"https://mirrors.tuna.tsinghua.edu.cn/rustup\"; $env:RUSTUP_UPDATE_ROOT = \"https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup\"; $env:PATH = \"$env:USERPROFILE\\\\.cargo\\\\bin;$env:PATH\"; rustup default stable-x86_64-pc-windows-gnu 2>&1)",
+      "PowerShell($env:PATH = \"$env:USERPROFILE\\\\.cargo\\\\bin;$env:PATH\"; rustup toolchain list 2>&1; rustup show 2>&1)",
+      "PowerShell(Get-Command link.exe -ErrorAction SilentlyContinue)"
+    ]
+  }
+}

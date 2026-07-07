@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($url = \"https://github.com/brechtsanders/winlibs_mingw/releases/download/14.2.0posix-19.1.6-12.0.0-ucrt-r1/winlibs-x86_64-posix-seh-gcc-14.2.0-llvm-19.1.6-mingw-w64ucrt-12.0.0-r1.zip\"; $output = \"$env:TEMP\\\\mingw64.zip\"; Invoke-WebRequest -Uri $url -OutFile $output -UseBasicParsing; Write-Output \"Downloaded to: $output\")",
+      "PowerShell(choco --version 2>&1)",
+      "PowerShell(scoop --version 2>&1)",
+      "PowerShell(winget --version 2>&1)",
+      "PowerShell(winget install -e --id Microsoft.WindowsSDK.10 --silent --accept-package-agreements 2>&1)",
+      "PowerShell(winget search mingw 2>&1)",
+      "PowerShell(winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT.LLVM --accept-package-agreements 2>&1)",
+      "PowerShell($env:PATH = \"$env:USERPROFILE\\\\.cargo\\\\bin;$env:PATH\"; rustup default stable-x86_64-pc-windows-msvc 2>&1; rustup component list 2>&1 | Select-String \"lld\")",
+      "PowerShell($env:PATH = \"$env:USERPROFILE\\\\.cargo\\\\bin;$env:PATH\"; rustc --version 2>&1; Write-Output \"---\"; dir \"$env:USERPROFILE\\\\.rustup\\\\toolchains\\\\stable-x86_64-pc-windows-msvc\\\\lib\\\\rustlib\\\\x86_64-pc-windows-msvc\\\\bin\" 2>&1)",
+      "PowerShell($env:PATH = \"$env:USERPROFILE\\\\.cargo\\\\bin;$env:PATH\"; rustup toolchain remove stable-x86_64-pc-windows-msvc 2>&1; rustup toolchain remove stable-x86_64-pc-windows-gnu 2>&1; Write-Output \"Cleaned broken toolchains\")",
+      "PowerShell($env:RUSTUP_DIST_SERVER = \"https://mirrors.tuna.tsinghua.edu.cn/rustup\"; $env:RUSTUP_UPDATE_ROOT = \"https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup\"; $env:PATH = \"$env:USERPROFILE\\\\.cargo\\\\bin;$env:PATH\"; rustup toolchain install stable-x86_64-pc-windows-msvc 2>&1)",
+      "PowerShell($env:PATH = \"$env:USERPROFILE\\\\.cargo\\\\bin;$env:PATH\"; rustup default stable-x86_64-pc-windows-msvc 2>&1; rustc --version 2>&1; Write-Output \"---\"; rustup component add rust-analyzer 2>&1; dir \"$env:USERPROFILE\\\\.rustup\\\\toolchains\\\\stable-x86_64-pc-windows-msvc\\\\lib\\\\rustlib\\\\x86_64-pc-windows-msvc\\\\bin\" 2>&1)",
+      "PowerShell($env:PATH = \"$env:USERPROFILE\\\\.cargo\\\\bin;$env:USERPROFILE\\\\.rustup\\\\toolchains\\\\stable-x86_64-pc-windows-msvc\\\\lib\\\\rustlib\\\\x86_64-pc-windows-msvc\\\\bin;$env:PATH\"; Set-Location \"src-tauri\"; cargo build 2>&1)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\tojo\\Desktop\\记账app\\src-tauri"
+    ]
+  }
+}
