@@ -9,42 +9,122 @@ body {
   background: #e8f4fd;
   color: #334155;
   -webkit-font-smoothing: antialiased;
+  /* 移动端防止字体缩放 */
+  -webkit-text-size-adjust: 100%;
 }
 
 /* 滚动条 */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-thumb { background: #b0c8e0; border-radius: 3px; }
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-thumb { background: #b0c8e0; border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: #8aafcf; }
 
-/* 卡片悬停效果 */
-.ant-card { transition: all 0.3s ease; }
-.ant-card:hover { transform: translateY(-2px); }
+/* 移动端禁止横向溢出 */
+html, body { max-width: 100vw; overflow-x: hidden; }
 
-/* 表格隔行色 */
-.ant-table-tbody > tr:nth-child(even) > td { background: #f8fbff; }
-.ant-table-tbody > tr:hover > td { background: #e6f4ff !important; }
+/* ====== 移动端响应式 ====== */
 
-/* Ant Design 全局主题覆蓋 */
+/* 手机端全局适配（屏幕宽度 ≤ 768px） */
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+
+  /* 顶部导航栏缩小 */
+  .ant-layout-header {
+    padding: 0 12px !important;
+    height: 48px !important;
+    line-height: 48px !important;
+  }
+
+  /* 页面内容区减小间距 */
+  .ant-layout-content {
+    padding: 12px !important;
+  }
+
+  /* 卡片圆角减小 */
+  .ant-card {
+    border-radius: 12px !important;
+  }
+
+  /* 统计数字缩小 */
+  .ant-statistic-content-value {
+    font-size: 20px !important;
+  }
+
+  /* 表格容器支持横向滚动 */
+  .mobile-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-table-wrap .ant-table {
+    min-width: 600px;
+  }
+
+  /* 弹窗全屏显示 */
+  .ant-modal {
+    max-width: calc(100vw - 16px) !important;
+    margin: 8px !important;
+  }
+  .ant-modal-content {
+    border-radius: 16px !important;
+    padding: 16px !important;
+  }
+
+  /* 表单项目间距缩小 */
+  .ant-form-item {
+    margin-bottom: 12px !important;
+  }
+
+  /* Tab 文字缩小 */
+  .ant-tabs-tab { font-size: 13px !important; }
+
+  /* 消息提示靠左 */
+  .ant-message { left: 8px; right: 8px; }
+}
+
+/* ====== 文字溢出保护 ====== */
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* 分类标签不换行不溢出 */
+.cat-tag {
+  display: inline-block;
+  max-width: calc(100vw - 32px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #e6f4ff;
+  color: #5b8cce;
+  vertical-align: middle;
+}
+
+/* 金额显示防溢出 */
+.amount-display {
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 14px;
+}
+@media (max-width: 768px) {
+  .amount-display { font-size: 13px; }
+}
+
+/* ====== 卡片悬浮 ====== */
+.ant-card { transition: box-shadow 0.3s ease; }
+.ant-card:hover { box-shadow: 0 4px 20px rgba(74, 144, 217, 0.12) !important; }
+
+/* ====== Ant Design 主题覆蓋 ====== */
 .ant-btn-primary { box-shadow: 0 2px 8px rgba(74, 144, 217, 0.3); }
 .ant-tabs-ink-bar { background: #4a90d9 !important; }
 .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn { color: #4a90d9 !important; }
-.ant-picker:hover { border-color: #4a90d9 !important; }
-.ant-select:hover .ant-select-selector { border-color: #4a90d9 !important; }
-.ant-input-number:hover { border-color: #4a90d9 !important; }
 
-/* 选中项颜色 */
-.ant-select-item-option-selected { background: #e6f4ff !important; }
-
-/* 统计页卡片 */
-.stat-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 2px 12px rgba(74, 144, 217, 0.08);
-  transition: all 0.3s ease;
-}
-.stat-card:hover { box-shadow: 0 4px 20px rgba(74, 144, 217, 0.15); }
-
-/* 页面过渡 */
+/* ====== 页面动画 ====== */
 .page-content { animation: fadeIn 0.3s ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
